@@ -17,8 +17,7 @@ const EducationPage = () => {
         </PageHeaderHeading>
         <PageHeaderDescription>
           Education has always been the cornerstone of my journey into the tech
-          world. Pursuing a Bachelor's in Computer Application (BCA) at GH Raisoni
-          College of Engineering and Management, Nagpur, has provided me a
+          world. Pursuing a Bachelor's of Technology in Computer Science and Business Systems (B Tech) at Vishnu Institute of Technology, Bhimavaram, has provided me a
           strong foundation in computer science and software development.
         </PageHeaderDescription>
 

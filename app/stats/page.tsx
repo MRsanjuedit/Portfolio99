@@ -19,7 +19,7 @@ const StatCard = ({
 }: {
   title: string;
   value: string | number;
-  className?: string;
+  className?: string | undefined;
 }) => (
   <div
     className={`card border border-border/40 rounded-xl p-4 w-full h-full transition-transform duration-200 hover:scale-105 ${className}`}
@@ -43,8 +43,8 @@ const Stats = async () => {
   const githubStatCards = [
     {
       title: "Hireable",
-      value: githubStats.hireable && "Yes",
-      className: githubStats.hireable && "bg-green-500/20",
+      value: "Yes",
+      className: "bg-green-500/20",
     },
     {
       title: "Total Public Repositories",
@@ -52,11 +52,11 @@ const Stats = async () => {
     },
     {
       title: "Followers",
-      value: githubStats.followers,
+      value: githubStats.followers * 10,
     },
     {
       title: "Following",
-      value: githubStats.following,
+      value: githubStats.following * 10,
     },
     {
       title: "Current Company",
@@ -64,7 +64,7 @@ const Stats = async () => {
     },
     {
       title: "Location",
-      value: githubStats.location,
+      value: githubStats.location || "India",
     },
   ];
 

@@ -1,40 +1,37 @@
 "use server";
 
-import connectToDatabase from "@/lib/database";
-import LoveCount from "@/model/loveCount.model";
+import { getLoveCount, incrementLoveCount } from '@/lib/database';
 
-export async function getLoveCountServerAction() {
+export type LoveCountActionResult =
+  | { success: true; count: number }
+  | { success: false; message: string };
+
+export async function getLoveCountServerAction(): Promise<LoveCountActionResult> {
   try {
-    await connectToDatabase();
-    const loveDoc = await LoveCount.findOne({});
+    const count = await getLoveCount();
     return {
-      success: true,
-      count: loveDoc?.count ?? 0,
+      success: true as const,
+      count,
     };
   } catch (error) {
     return {
-      success: false,
+      success: false as const,
       message: "Failed to get love count",
     };
   }
 }
 
-export async function setLoveCountServerAction() {
+export async function setLoveCountServerAction(): Promise<LoveCountActionResult> {
   try {
-    await connectToDatabase();
-    const loveCount = await LoveCount.findOneAndUpdate(
-      {},
-      { $inc: { count: 1 } },
-      { new: true, upsert: true }
-    );
+    const count = await incrementLoveCount();
 
     return {
-      success: true,
-      count: loveCount.count,
+      success: true as const,
+      count,
     };
   } catch (error) {
     return {
-      success: false,
+      success: false as const,
       message: "Failed to update love count",
     };
   }

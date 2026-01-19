@@ -2,19 +2,19 @@ import { TimelineViewerData } from '@/types/TimelineViewer.types';
 
 export const experiences: TimelineViewerData[] = [
   {
-    title: 'Open Source Developer · Hacktoberfest',
-    date: 'Oct. 2025 - Present',
-    description: `Currently contributing as an Open Source Developer at Hacktoberfest, working on various web development projects and collaborating with the global developer community.`,
+    title: 'Project Admin · GSSoC 2024 (GirlScript Summer of Code)',
+    date: 'Aug 2024 – Sept 2024',
+    description: `Served as a Project Admin during GSSoC 2024, reviewing code contributions, managing pull requests, and coordinating with contributors to ensure smooth collaboration, code quality, and timely project delivery across open-source repositories.`,
+  },
+  {
+    title: 'Software Development Engineer Intern · Yubhian Technologies LLP · Hyderabad, India',
+    date: 'Mar 2025 – Jul 2025',
+    description: `Worked as a Software Development Engineer Intern, building a real-time speech-to-text pipeline using Python and OpenWhisper, achieving 95% transcription accuracy. Refactored the solution into Spring Boot microservices to improve scalability and reduce request processing time by 35%. Containerized services using Docker and documented REST APIs with Swagger/OpenAPI, significantly improving onboarding and integration efficiency.`,
+  },
+  {
+    title: 'Programming Tutor (Part-Time) · True Minds · Hyderabad, India',
+    date: 'Jan 2025 – Present',
+    description: `Delivered live interactive sessions on Java, Data Structures, and Spring Boot to 200+ undergraduate students. Conducted hands-on workshops on RESTful APIs and backend development, improving coding assessment performance and overall engagement through guided problem-solving and personalized exercises.`,
     latest: true,
-  },
-  {
-    title: 'Trainee · Sheriyans Coding School',
-    date: 'May 2025 - Oct. 2025',
-    description: `Trainee at Sheriyans Coding School, learned full-stack technologies and DevOps practices. Participated in hackathons and collaborated on projects with the developer community.`,
-  },
-  {
-    title: 'Project Admin · GSSoC25 (GirlScript Summer of Code)',
-    date: 'Aug. 2025 - Sept. 2025',
-    description: `As a Project Admin, I reviewed code, merged pull requests, and communicated with developers, ensuring smooth project workflow and collaboration during GSSoC25.`,
   },
 ];

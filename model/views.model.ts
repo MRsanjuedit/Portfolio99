@@ -1,9 +1,15 @@
-import mongoose from "mongoose";
+import { getViews, incrementViews } from '@/lib/database';
 
-const viewSchema = new mongoose.Schema({
-  views: { type: Number, default: 0 },
-});
+const View = {
+  async findOne() {
+    const views = await getViews();
+    return { views };
+  },
+  async findOneAndUpdate(_filter: any, _update: any, _opts?: any) {
+    await incrementViews();
+    const views = await getViews();
+    return { views };
+  },
+};
 
-const View = mongoose.models.View || mongoose.model("View", viewSchema);
-
-export default View; 
+export default View;

@@ -1,8 +1,14 @@
-import mongoose from "mongoose";
+import { getLoveCount, incrementLoveCount } from '@/lib/database';
 
-const loveCountSchema = new mongoose.Schema({
-  count: { type: Number, default: 0 },
-});
+const LoveCount = {
+  async findOne() {
+    const count = await getLoveCount();
+    return { count };
+  },
+  async findOneAndUpdate(_filter: any, _update: any, _opts?: any) {
+    const count = await incrementLoveCount();
+    return { count };
+  },
+};
 
-export default mongoose.models.LoveCount ||
-  mongoose.model("LoveCount", loveCountSchema);
+export default LoveCount;

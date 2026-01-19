@@ -35,12 +35,12 @@ export const projects = [
     feedback: false,
     links: {
       live: "https://nike-reimagined-mu.vercel.app/",
-      github: "https://github.com/adityadomle/nike-reimagined",
+      github: "https://github.com/MRsanjuedit/nike-reimagined",
     },
   },
 
   {
-    title: "Portfolio | Aditya Domle",
+    title: "Portfolio | Keshavardhan Mojesh",
     slug: "portfolio",
     tagline:
       "A dynamic portfolio showcasing my projects, skills, and contributions using the latest web technologies.",
@@ -116,7 +116,7 @@ export const projects = [
     feedback: true,
     links: {
       live: "https://news-hub-seven-chi.vercel.app/",
-      github: "https://github.com/adityadomle/news-hub",
+      github: "https://github.com/MRsanjuedit/news-hub",
     },
   },
   {
@@ -154,7 +154,7 @@ export const projects = [
     feedback: true,
     links: {
       live: "https://freshmart-store.vercel.app",
-      github: "https://github.com/adityadomle/freshmart-store",
+      github: "https://github.com/MRsanjuedit/freshmart-store",
     },
   },
   {
@@ -192,7 +192,7 @@ export const projects = [
     feedback: true,
     links: {
       live: "https://adityadomle.github.io/GitHub-Profile-Viewer/",
-      github: "https://github.com/adityadomle/GitHub-Profile-Viewer",
+      github: "https://github.com/MRsanjuedit/GitHub-Profile-Viewer",
     },
   },
 ];

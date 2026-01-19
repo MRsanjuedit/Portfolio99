@@ -14,11 +14,15 @@ import { Icons } from "./icons";
 
 export function SiteHeader() {
   const [playing, setPlaying] = useState(false);
-  const [time, setTime] = useState(new Date());
+  const [time, setTime] = useState<Date | null>(null);
+  const [mounted, setMounted] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   // Update time every second
   useEffect(() => {
+    setMounted(true);
+    // initialize time and update every second on the client only
+    setTime(new Date());
     const timer = setInterval(() => {
       setTime(new Date());
     }, 1000);
@@ -37,13 +41,15 @@ export function SiteHeader() {
   };
 
   // Format time as HH:MM:SS
-  const formattedTime = time.toLocaleTimeString('en-IN', {
-    timeZone: 'Asia/Kolkata',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  });
+  const formattedTime =
+    time &&
+    time.toLocaleTimeString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    });
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
@@ -69,7 +75,7 @@ export function SiteHeader() {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
               </div>
               <span className="text-xs font-medium tabular-nums tracking-tight text-foreground">
-                {formattedTime}
+                {mounted && formattedTime ? formattedTime : "--:--:--"}
               </span>
             </div>
 

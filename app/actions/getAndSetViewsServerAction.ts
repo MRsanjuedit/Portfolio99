@@ -1,17 +1,14 @@
 'use server';
 
-import connectToDatabase from '@/lib/database';
-import View from '@/model/views.model';
+import { getViews, incrementViews } from '@/lib/database';
 
 export async function getViewsServerAction() {
   try {
-    await connectToDatabase();
-
-    const viewDoc = await View.findOne({});
+    const views = await getViews();
 
     return {
       success: true,
-      message: viewDoc?.views ?? 0,
+      message: views,
     };
   } catch (error) {
     return {
@@ -23,13 +20,7 @@ export async function getViewsServerAction() {
 
 export async function setViewsServerAction() {
   try {
-    await connectToDatabase();
-
-    await View.findOneAndUpdate(
-      {},
-      { $inc: { views: 1 } },
-      { new: true, upsert: true }
-    );
+    await incrementViews();
 
     return {
       success: true,

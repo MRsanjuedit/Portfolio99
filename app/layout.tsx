@@ -27,11 +27,11 @@ export const metadata: Metadata = {
   keywords: siteConfig.keywords,
   authors: [
     {
-      name: 'Aditya Domle',
+      name: 'Keshavardhan Mojesh',
       url: 'https://imaditya.vercel.app',
     },
   ],
-  creator: 'Aditya Domle',
+  creator: 'Keshavardhan Mojesh',
   openGraph: {
     type: 'website',
     locale: 'en_US',

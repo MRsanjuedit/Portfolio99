@@ -26,24 +26,15 @@ export async function SiteFooter() {
             </span>
           </div>
           <div className="text-xs text-center sm:text-sm text-muted-foreground">
-            Developed by{" "}
+              Developed by{" "}
             <Link
               href={siteConfig.links.githubProfile}
               target="_blank"
               rel="noreferrer"
               className="font-medium transition-colors text-primary hover:text-primary/80"
             >
-              Aditya Domle
+              Keshavardhan Mojesh
             </Link>{" "}
-            · Source code available on{" "}
-            <Link
-              href="https://topmate.io/aditya_domle/1773422"
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium transition-colors text-primary hover:text-primary/80"
-            >
-              Topmate
-            </Link>
           </div>
         </div>
       </div>
